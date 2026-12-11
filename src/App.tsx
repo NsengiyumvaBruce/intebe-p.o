@@ -477,88 +477,147 @@ export default function App() {
         </div>
       )}
 
-      {/* Top 3-Zone Navigation Bar */}
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-center justify-between gap-1.5 bg-gradient-to-b from-[#070b14]/95 via-[#070b14]/75 to-transparent px-3 py-2.5 sm:gap-4 sm:px-4 md:px-6">
-        <div className="pointer-events-auto flex items-center gap-2 whitespace-nowrap shrink-0">
-          <span className="font-display text-sm font-bold tracking-tight text-slate-50 sm:text-lg">
-            Intebe P.O
-          </span>
-        </div>
-
-        <div
-          className="pointer-events-auto flex items-center gap-0.5 rounded-xl border border-slate-800 bg-[#0b1222]/95 p-0.5 sm:gap-1 sm:p-1"
-          role="group"
-          aria-label="Select event"
-        >
-          {(['bball', 'concert'] as const).map((k) => (
+      {/* Top Navigation Bar (2 compact rows on mobile, single 3-zone row on desktop) */}
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-20 flex flex-col gap-1.5 bg-gradient-to-b from-[#070b14]/95 via-[#070b14]/80 to-transparent px-3 pt-2.5 pb-3 md:flex-row md:items-center md:justify-between md:gap-4 md:px-6 md:py-3">
+        <div className="flex items-center justify-between gap-2 md:contents">
+          <div className="pointer-events-auto flex items-center gap-2 whitespace-nowrap shrink-0">
+            <span className="font-display text-base font-bold tracking-tight text-slate-50 md:text-lg">
+              Intebe P.O
+            </span>
             <button
-              key={k}
               type="button"
-              onClick={() => switchEvent(k)}
-              aria-pressed={eventKey === k}
-              className={`rounded-lg px-2 py-1 text-[11px] font-medium transition-colors whitespace-nowrap shrink-0 sm:px-3 sm:py-1.5 sm:text-xs ${
-                eventKey === k
-                  ? 'bg-[#f5b938] text-[#1b1300] font-semibold'
-                  : 'text-slate-300 hover:text-white'
+              onClick={() => setCreatorOpen(true)}
+              aria-label="Creator NSENGIYUMVA BRUCE — Contact & Portfolio"
+              className="flex items-center gap-1 rounded-full border border-slate-700/80 bg-[#0b1222]/90 py-0.5 pr-2 pl-0.5 text-[10px] font-medium text-slate-200 hover:border-[#f5b938]/70 md:hidden"
+            >
+              <img
+                src={CREATOR_LOGO_URL}
+                alt="Bruce Digital 360 logo"
+                className="h-5 w-5 rounded-full bg-white object-cover"
+              />
+              <span className="text-[#f5b938]">Bruce</span>
+            </button>
+          </div>
+
+          <div
+            className="pointer-events-auto hidden items-center gap-1 rounded-xl border border-slate-800 bg-[#0b1222]/95 p-1 md:flex"
+            role="group"
+            aria-label="Select event"
+          >
+            {(['bball', 'concert'] as const).map((k) => (
+              <button
+                key={k}
+                type="button"
+                onClick={() => switchEvent(k)}
+                aria-pressed={eventKey === k}
+                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  eventKey === k
+                    ? 'bg-[#f5b938] text-[#1b1300] font-semibold'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                {EVENTS[k].shortLabel}
+              </button>
+            ))}
+          </div>
+
+          <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={() => setAboutOpen(true)}
+              className="flex items-center gap-1 rounded-xl border border-slate-800 bg-[#0b1222]/95 px-2.5 py-1.5 text-[11px] font-medium text-slate-200 transition-colors hover:border-[#f5b938]/70 hover:text-white whitespace-nowrap shrink-0 md:gap-1.5 md:px-3 md:text-xs"
+            >
+              <BookOpen className="h-3.5 w-3.5 text-[#f5b938]" />
+              <span>About</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setPanelCollapsed(false);
+                if (areaOn) {
+                  setAreaOn(false);
+                  engineRef.current?.goOverview();
+                }
+                setStep(step === 'guide' && !areaOn ? 'pick' : 'guide');
+              }}
+              className={`hidden items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 md:flex ${
+                step === 'guide' && !areaOn
+                  ? 'border-[#f5b938] bg-[#f5b938] text-[#1b1300] font-semibold'
+                  : 'border-slate-800 bg-[#0b1222]/95 text-slate-200 hover:border-[#f5b938]/70 hover:text-white'
               }`}
             >
-              {EVENTS[k].shortLabel}
+              <Info className="h-3.5 w-3.5" />
+              <span>Inside &amp; Access</span>
             </button>
-          ))}
+            <button
+              type="button"
+              onClick={() => {
+                setPanelCollapsed(false);
+                if (areaOn) {
+                  setAreaOn(false);
+                  engineRef.current?.goOverview();
+                }
+                setStep(step === 'tickets' && !areaOn ? 'pick' : 'tickets');
+              }}
+              className="flex items-center gap-1 rounded-xl border border-slate-800 bg-[#0b1222]/95 px-2.5 py-1.5 text-[11px] font-medium text-slate-200 transition-colors hover:border-[#f5b938]/70 hover:text-white whitespace-nowrap shrink-0 md:gap-1.5 md:px-3 md:text-xs"
+            >
+              <Ticket className="h-3.5 w-3.5 text-[#f5b938]" />
+              <span>
+                <span className="hidden sm:inline">My </span>Passes
+              </span>
+              <span className="font-mono-num text-[#f5b938]">({savedTickets.length})</span>
+            </button>
+          </div>
         </div>
 
-        <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
-          <button
-            type="button"
-            onClick={() => setAboutOpen(true)}
-            className="flex items-center gap-1 rounded-xl border border-slate-800 bg-[#0b1222]/95 px-2 py-1 text-[11px] font-medium text-slate-200 transition-colors hover:border-[#f5b938]/70 hover:text-white whitespace-nowrap shrink-0 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs"
+        {/* Mobile Second Row: Event Switcher + Seat Colors + Real Photos */}
+        <div className="flex items-center justify-between gap-2 md:hidden">
+          <div
+            className="pointer-events-auto flex items-center gap-0.5 rounded-xl border border-slate-800 bg-[#0b1222]/95 p-0.5"
+            role="group"
+            aria-label="Select event mobile"
           >
-            <BookOpen className="h-3.5 w-3.5 text-[#f5b938]" />
-            <span>About</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setPanelCollapsed(false);
-              if (areaOn) {
-                setAreaOn(false);
-                engineRef.current?.goOverview();
-              }
-              setStep(step === 'guide' && !areaOn ? 'pick' : 'guide');
-            }}
-            className={`hidden items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 sm:flex ${
-              step === 'guide' && !areaOn
-                ? 'border-[#f5b938] bg-[#f5b938] text-[#1b1300] font-semibold'
-                : 'border-slate-800 bg-[#0b1222]/95 text-slate-200 hover:border-[#f5b938]/70 hover:text-white'
-            }`}
-          >
-            <Info className="h-3.5 w-3.5" />
-            <span>Inside &amp; Access</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setPanelCollapsed(false);
-              if (areaOn) {
-                setAreaOn(false);
-                engineRef.current?.goOverview();
-              }
-              setStep(step === 'tickets' && !areaOn ? 'pick' : 'tickets');
-            }}
-            className="flex items-center gap-1 rounded-xl border border-slate-800 bg-[#0b1222]/95 px-2 py-1 text-[11px] font-medium text-slate-200 transition-colors hover:border-[#f5b938]/70 hover:text-white whitespace-nowrap shrink-0 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs"
-          >
-            <Ticket className="h-3.5 w-3.5 text-[#f5b938]" />
-            <span>
-              <span className="hidden sm:inline">My </span>Passes
-            </span>
-            <span className="font-mono-num text-[#f5b938]">({savedTickets.length})</span>
-          </button>
+            {(['bball', 'concert'] as const).map((k) => (
+              <button
+                key={k}
+                type="button"
+                onClick={() => switchEvent(k)}
+                aria-pressed={eventKey === k}
+                className={`rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  eventKey === k
+                    ? 'bg-[#f5b938] text-[#1b1300] font-semibold'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                {EVENTS[k].shortLabel}
+              </button>
+            ))}
+          </div>
+
+          <div className="pointer-events-auto flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={handleToggleSeatColorMode}
+              className="flex items-center gap-1 rounded-xl border border-slate-800 bg-[#0b1222]/95 px-2.5 py-1 text-[11px] font-medium text-slate-200 whitespace-nowrap shrink-0"
+            >
+              <Palette className="h-3.5 w-3.5 text-[#38bdf8]" />
+              <span>{seatColorMode === 'authentic' ? 'Real Seats' : 'Tier Colors'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setRealViewsOpen(true)}
+              className="flex items-center gap-1 rounded-xl border border-slate-800 bg-[#16223b]/95 px-2.5 py-1 text-[11px] font-semibold text-[#f5b938] whitespace-nowrap shrink-0"
+            >
+              <Camera className="h-3.5 w-3.5" />
+              <span>Photos</span>
+            </button>
+          </div>
         </div>
       </header>
 
       {/* Walk-In Cinematic Caption Banner */}
       {walkHud.active && (
-        <div className="fixed top-16 left-1/2 z-30 w-[min(92vw,420px)] -translate-x-1/2 rounded-2xl border border-slate-800 bg-[#0a101e]/95 px-4 py-3 text-center shadow-2xl">
+        <div className="fixed top-[92px] left-1/2 z-30 w-[min(92vw,420px)] -translate-x-1/2 rounded-2xl border border-slate-800 bg-[#0a101e]/95 px-4 py-3 text-center shadow-2xl md:top-16">
           <div className="font-display text-sm font-semibold text-slate-100">
             {walkHud.caption}
           </div>
@@ -590,32 +649,34 @@ export default function App() {
 
       {/* Contextual Seat-View Controls (Shown when sitting in your seat) */}
       {cameraMode === 'seat' && selectedSeat && (
-        <div className="fixed top-16 left-4 z-20 flex flex-wrap items-center gap-2 rounded-xl border border-slate-800 bg-[#0a101e]/95 px-3 py-2 text-xs shadow-xl">
+        <div className="fixed top-[92px] left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#0a101e]/95 px-3 py-2 text-xs shadow-xl md:top-16 md:right-auto md:left-4 md:justify-start">
           <span className="font-medium text-slate-200">
             Sec {selectedSeat.secId} · Row {selectedSeat.r + 1} · Seat{' '}
             {selectedSeat.n + 1}
           </span>
-          <span className="text-slate-600">|</span>
-          <button
-            type="button"
-            onClick={handleToggleZoom}
-            className="inline-flex items-center gap-1 rounded-lg bg-[#141f38] px-2.5 py-1 font-mono-num text-[11px] font-medium text-slate-100 hover:text-[#f5b938]"
-          >
-            {zoomLevel === 1 ? (
-              <ZoomIn className="h-3.5 w-3.5 text-[#f5b938]" />
-            ) : (
-              <ZoomOut className="h-3.5 w-3.5 text-[#f5b938]" />
-            )}
-            {zoomLevel === 1 ? '1.0x' : '1.8x'}
-          </button>
-          <button
-            type="button"
-            onClick={handleToggleCrowd}
-            className="inline-flex items-center gap-1 rounded-lg bg-[#141f38] px-2.5 py-1 text-[11px] font-medium text-slate-100 hover:text-[#f5b938]"
-          >
-            <Users className="h-3.5 w-3.5 text-[#26bfa6]" />
-            {showCrowd ? 'Crowd On' : 'Empty Seats'}
-          </button>
+          <span className="hidden text-slate-600 md:inline">|</span>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={handleToggleZoom}
+              className="inline-flex items-center gap-1 rounded-lg bg-[#141f38] px-2.5 py-1.5 font-mono-num text-[11px] font-medium text-slate-100 hover:text-[#f5b938] md:py-1"
+            >
+              {zoomLevel === 1 ? (
+                <ZoomIn className="h-3.5 w-3.5 text-[#f5b938]" />
+              ) : (
+                <ZoomOut className="h-3.5 w-3.5 text-[#f5b938]" />
+              )}
+              {zoomLevel === 1 ? '1.0x' : '1.8x'}
+            </button>
+            <button
+              type="button"
+              onClick={handleToggleCrowd}
+              className="inline-flex items-center gap-1 rounded-lg bg-[#141f38] px-2.5 py-1.5 text-[11px] font-medium text-slate-100 hover:text-[#f5b938] md:py-1"
+            >
+              <Users className="h-3.5 w-3.5 text-[#26bfa6]" />
+              {showCrowd ? 'Crowd On' : 'Empty Seats'}
+            </button>
+          </div>
         </div>
       )}
 
@@ -813,6 +874,95 @@ export default function App() {
         cameraMode={cameraMode}
       />
 
+      {/* Mobile Fullscreen Bottom Bar (shown when booking sheet is minimized) */}
+      {panelCollapsed && (
+        <div className="fixed inset-x-0 bottom-0 z-20 flex flex-col items-center gap-1.5 px-2.5 pb-[max(0.6rem,env(safe-area-inset-bottom))] md:hidden">
+          {!walkHud.active && (
+            <div className="pointer-events-none rounded-full border border-slate-800/80 bg-[#070b14]/85 px-3 py-1 text-[10px] text-slate-300">
+              {cameraMode === 'seat'
+                ? 'Swipe anywhere to look around from your seat'
+                : 'Drag to spin · Pinch to zoom · Tap any seat'}
+            </div>
+          )}
+          <nav
+            aria-label="Mobile navigation"
+            className="grid w-full grid-cols-5 gap-1 rounded-2xl border border-slate-800 bg-[#0a101e]/95 p-1.5 shadow-2xl"
+          >
+            <button
+              type="button"
+              onClick={() => {
+                setAreaOn(false);
+                if (selectedSecId && step !== 'pick') {
+                  engineRef.current?.focusSection(selectedSecId, Boolean(selectedSeat));
+                } else {
+                  engineRef.current?.goOverview();
+                }
+              }}
+              className={`flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-medium ${
+                cameraMode === 'orbit' && !areaOn
+                  ? 'bg-[#16223b] text-[#f5b938] font-semibold'
+                  : 'text-slate-300'
+              }`}
+            >
+              <Compass className="h-3.5 w-3.5" />
+              <span>Arena</span>
+            </button>
+            <button
+              type="button"
+              disabled={!selectedSeat}
+              onClick={handleSeeSeatView}
+              className={`flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-medium disabled:opacity-35 ${
+                cameraMode === 'seat'
+                  ? 'bg-[#16223b] text-[#f5b938] font-semibold'
+                  : 'text-slate-300'
+              }`}
+            >
+              <Eye className="h-3.5 w-3.5" />
+              <span>My View</span>
+            </button>
+            <button
+              type="button"
+              disabled={!selectedSeat}
+              onClick={handleStartWalkIn}
+              className={`flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-medium disabled:opacity-35 ${
+                cameraMode === 'walk'
+                  ? 'bg-[#16223b] text-[#f5b938] font-semibold'
+                  : 'text-slate-300'
+              }`}
+            >
+              <Footprints className="h-3.5 w-3.5" />
+              <span>Walk In</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => engineRef.current?.goArea()}
+              className={`flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-medium ${
+                areaOn
+                  ? 'bg-[#16223b] text-[#f5b938] font-semibold'
+                  : 'text-slate-300'
+              }`}
+            >
+              <MapIcon className="h-3.5 w-3.5" />
+              <span>Precinct</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setPanelCollapsed(false)}
+              className="flex flex-col items-center justify-center gap-0.5 rounded-xl bg-[#f5b938] py-1.5 text-[10px] font-bold text-[#1b1300]"
+            >
+              <Ticket className="h-3.5 w-3.5" />
+              <span>
+                {cartSeats.length > 0
+                  ? `Cart (${cartSeats.length})`
+                  : selectedSeat
+                  ? `Sec ${selectedSeat.secId}`
+                  : 'Tickets'}
+              </span>
+            </button>
+          </nav>
+        </div>
+      )}
+
       <RealViewsModal
         open={realViewsOpen}
         onClose={() => setRealViewsOpen(false)}
@@ -835,7 +985,7 @@ export default function App() {
       {toastMsg && (
         <div
           role="status"
-          className="fixed top-16 left-1/2 z-40 -translate-x-1/2 rounded-full bg-slate-100 px-4 py-2 text-xs font-semibold text-[#070b14] shadow-lg whitespace-nowrap"
+          className="fixed top-[92px] left-1/2 z-40 max-w-[90vw] -translate-x-1/2 rounded-full bg-slate-100 px-4 py-2 text-center text-xs font-semibold text-[#070b14] shadow-lg md:top-16 md:whitespace-nowrap"
         >
           {toastMsg}
         </div>

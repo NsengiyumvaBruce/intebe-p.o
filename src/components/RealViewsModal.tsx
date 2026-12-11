@@ -76,7 +76,7 @@ export const RealViewsModal: React.FC<RealViewsModalProps> = ({
       aria-modal="true"
       aria-label="Real views of Intebe P.O"
     >
-      <div className="flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-800 bg-[#0a101e] shadow-2xl">
+      <div className="flex max-h-[88dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-800 bg-[#0a101e] shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between gap-4 border-b border-slate-800 px-5 py-4">
           <div>

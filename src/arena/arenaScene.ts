@@ -226,6 +226,14 @@ export class ArenaEngine {
     this.applyEvent('bball', false);
     this.handleResize();
 
+    if (this.camera.aspect < 0.92) {
+      const portraitScale = clamp(0.95 / Math.max(0.46, this.camera.aspect), 1, 1.55);
+      this.orbit.r = 124 * portraitScale;
+      this.orbitTarget.r = this.orbit.r;
+      this.orbit.target.y = -6;
+      this.orbitTarget.target.y = -6;
+    }
+
     this.computeOrbitPos(this.orbit, this.camPos);
     this.camTgt.copy(this.orbit.target);
     this.camera.position.copy(this.camPos);
@@ -2106,11 +2114,15 @@ export class ArenaEngine {
       fadeOpacity: 0,
     });
     this.paintSeats(true);
+    const isPortrait = this.camera.aspect < 0.92;
+    const portraitScale = isPortrait
+      ? clamp(0.95 / Math.max(0.46, this.camera.aspect), 1, 1.55)
+      : 1;
     this.flyOrbit(
-      new THREE.Vector3(0, 5, 0),
+      new THREE.Vector3(0, isPortrait ? -6 : 5, 0),
       this.orbitTarget.theta,
       0.94,
-      124,
+      124 * portraitScale,
       1.1
     );
   }
@@ -2218,10 +2230,15 @@ export class ArenaEngine {
 
     const t = sec.center.clone();
     const inward = new THREE.Vector3(-t.x, 0, -t.z).normalize();
+    const portraitDist = this.camera.aspect < 0.85 ? 1.25 : 1;
     const pos = t
       .clone()
-      .add(inward.multiplyScalar(sec.tier === 'court' || sec.tier === 'vip' ? 14 : 21))
-      .add(new THREE.Vector3(0, sec.tier === 'upper' ? 14 : 10, 0));
+      .add(
+        inward.multiplyScalar(
+          (sec.tier === 'court' || sec.tier === 'vip' ? 14 : 21) * portraitDist
+        )
+      )
+      .add(new THREE.Vector3(0, (sec.tier === 'upper' ? 14 : 10) * portraitDist, 0));
     const d = pos.clone().sub(t);
     const th = Math.atan2(d.z, d.x);
     const r = d.length();
@@ -2507,6 +2524,7 @@ export class ArenaEngine {
 
   private bindEvents(): void {
     const canvas = this.renderer.domElement;
+    canvas.style.touchAction = 'none';
 
     const pdist = () => {
       const vals = Array.from(this.ptrs.values());
@@ -2551,13 +2569,15 @@ export class ArenaEngine {
             this.orbitTarget.r = clamp(
               (this.orbitTarget.r * this.pinchD) / nd,
               20,
-              this.areaOn ? 950 : 230
+              this.areaOn ? 950 : 260
             );
           }
           this.pinchD = nd;
         }
         return;
       }
+
+      if (e.pointerType === 'touch') return;
 
       // Throttled hover raycast on desktop when in idle orbit mode
       const now = performance.now();
@@ -2580,12 +2600,14 @@ export class ArenaEngine {
 
     const onPointerUp = (e: PointerEvent) => {
       const had = this.ptrs.delete(e.pointerId);
+      const tapSlop = e.pointerType === 'mouse' ? 6 : 16;
+      const tapTime = e.pointerType === 'mouse' ? 500 : 650;
       if (
         had &&
         this.down &&
         this.ptrs.size === 0 &&
-        this.down.moved < 6 &&
-        performance.now() - this.down.t < 500 &&
+        this.down.moved < tapSlop &&
+        performance.now() - this.down.t < tapTime &&
         this.mode === 'orbit' &&
         !this.areaOn
       ) {

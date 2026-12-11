@@ -62,7 +62,7 @@ export const AboutProjectModal: React.FC<AboutProjectModalProps> = ({
       aria-modal="true"
       aria-label="About Intebe P.O — BK Arena Ticket Selling Project"
     >
-      <div className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-800 bg-[#0a101e] shadow-2xl">
+      <div className="flex max-h-[88dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-800 bg-[#0a101e] shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between gap-4 border-b border-slate-800 px-5 py-4">
           <div className="flex items-center gap-3">

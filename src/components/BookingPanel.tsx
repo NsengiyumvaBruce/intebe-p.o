@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import {
   Car,
+  ChevronDown,
   ChevronLeft,
   Coffee,
   Compass,
@@ -193,7 +194,7 @@ export const BookingPanel: React.FC<BookingPanelProps> = (props) => {
       <button
         type="button"
         onClick={onToggleCollapse}
-        className="fixed bottom-20 right-4 z-20 flex items-center gap-2 rounded-xl border border-slate-700/80 bg-[#0b1222]/95 px-4 py-2.5 text-sm font-medium text-slate-100 shadow-xl transition-colors hover:border-[#f5b938]/70 hover:text-[#f5b938] whitespace-nowrap"
+        className="fixed bottom-20 right-4 z-20 hidden items-center gap-2 rounded-xl border border-slate-700/80 bg-[#0b1222]/95 px-4 py-2.5 text-sm font-medium text-slate-100 shadow-xl transition-colors hover:border-[#f5b938]/70 hover:text-[#f5b938] whitespace-nowrap md:flex"
       >
         <Ticket className="h-4 w-4 text-[#f5b938]" />
         <span>
@@ -212,15 +213,25 @@ export const BookingPanel: React.FC<BookingPanelProps> = (props) => {
   return (
     <aside
       aria-label="Intebe P.O ticket selection and venue guide"
-      className="fixed inset-x-0 bottom-0 z-20 flex max-h-[58vh] flex-col rounded-t-2xl border-t border-slate-800 bg-[#0a101e]/95 px-4 pt-3 pb-3 shadow-2xl md:inset-x-auto md:top-16 md:right-4 md:bottom-20 md:max-h-none md:w-[392px] md:rounded-2xl md:border"
+      className="fixed inset-x-0 bottom-0 z-20 flex max-h-[54dvh] flex-col rounded-t-2xl border-t border-slate-800 bg-[#0a101e]/95 px-3.5 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-2xl md:inset-x-auto md:top-16 md:right-4 md:bottom-20 md:max-h-none md:w-[392px] md:rounded-2xl md:border md:px-4 md:pt-3 md:pb-3"
     >
+      {/* Mobile Sheet Grab Handle */}
+      <button
+        type="button"
+        onClick={onToggleCollapse}
+        aria-label="Minimize panel to view 3D arena"
+        className="mx-auto mb-1.5 flex w-24 justify-center py-1 md:hidden"
+      >
+        <span className="h-1 w-10 rounded-full bg-slate-700" />
+      </button>
+
       {/* Header */}
-      <div className="flex items-start justify-between gap-3 border-b border-slate-800/80 pb-2.5">
+      <div className="flex items-start justify-between gap-2.5 border-b border-slate-800/80 pb-2.5">
         <div className="min-w-0">
-          <h1 className="font-display truncate text-base font-bold tracking-tight text-slate-50">
+          <h1 className="font-display truncate text-sm font-bold tracking-tight text-slate-50 md:text-base">
             {areaOn ? 'Remera Sports Precinct' : ev.title}
           </h1>
-          <p className="mt-0.5 truncate text-xs text-slate-400">
+          <p className="mt-0.5 truncate text-[11px] text-slate-400 md:text-xs">
             {areaOn
               ? BK_ARENA_FACTS.address
               : `${ev.subtitle} · ${ev.venueLine}`}
@@ -230,9 +241,11 @@ export const BookingPanel: React.FC<BookingPanelProps> = (props) => {
           type="button"
           onClick={onToggleCollapse}
           aria-label="Hide ticket panel"
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-800 bg-[#121c33] text-slate-300 transition-colors hover:border-slate-600 hover:text-white"
+          className="flex h-8 shrink-0 items-center justify-center gap-1 rounded-lg border border-slate-800 bg-[#121c33] px-2 text-xs font-medium text-slate-300 transition-colors hover:border-slate-600 hover:text-white md:w-8 md:px-0"
         >
-          <X className="h-4 w-4" />
+          <span className="text-[11px] text-[#f5b938] md:hidden">View 3D</span>
+          <ChevronDown className="h-4 w-4 md:hidden" />
+          <X className="hidden h-4 w-4 md:block" />
         </button>
       </div>
 
@@ -664,7 +677,7 @@ export const BookingPanel: React.FC<BookingPanelProps> = (props) => {
                 </h2>
                 <span className="text-[11px] text-slate-500">Prices in RWF</span>
               </div>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {secList
                   .filter((sec) => tierFilter === 'all' || sec.tier === tierFilter)
                   .map((sec) => {
@@ -735,16 +748,11 @@ export const BookingPanel: React.FC<BookingPanelProps> = (props) => {
                   <div className="mb-2 text-center text-[11px] font-medium text-[#f5b938]">
                     Front · Closest to {ev.noun}
                   </div>
-                  <div className="arena-scroll overflow-x-auto pb-1">
-                    <div
-                      className="grid w-max items-center gap-1"
-                      style={{
-                        gridTemplateColumns: `20px repeat(${T.per}, 18px)`,
-                      }}
-                    >
+                  <div className="arena-scroll overflow-x-auto pb-1.5">
+                    <div className="flex w-max flex-col gap-1.5 md:gap-1">
                       {Array.from({ length: T.rows }).map((_, r) => (
-                        <React.Fragment key={r}>
-                          <span className="pr-1 text-right font-mono-num text-[10px] text-slate-500">
+                        <div key={r} className="flex items-center gap-1.5 md:gap-1">
+                          <span className="w-5 shrink-0 pr-1 text-right font-mono-num text-[10px] text-slate-500">
                             {r + 1}
                           </span>
                           {Array.from({ length: T.per }).map((__, n) => {
@@ -762,7 +770,7 @@ export const BookingPanel: React.FC<BookingPanelProps> = (props) => {
                                 aria-label={`Row ${r + 1} seat ${n + 1}${
                                   off ? ' unavailable' : `, ${formatRwf(s.price)}`
                                 }`}
-                                className={`h-[18px] w-[18px] rounded-t-md rounded-b-sm transition-transform ${
+                                className={`h-7 w-7 shrink-0 rounded-t-md rounded-b-sm transition-transform md:h-[18px] md:w-[18px] ${
                                   off
                                     ? 'cursor-not-allowed bg-slate-800 opacity-50'
                                     : isSel
@@ -779,7 +787,7 @@ export const BookingPanel: React.FC<BookingPanelProps> = (props) => {
                               />
                             );
                           })}
-                        </React.Fragment>
+                        </div>
                       ))}
                     </div>
                   </div>
@@ -1012,7 +1020,7 @@ export const BookingPanel: React.FC<BookingPanelProps> = (props) => {
                   value={holderName}
                   onChange={(e) => onHolderChange(e.target.value)}
                   placeholder="e.g. Aline Uwase"
-                  className="mt-1 w-full rounded-xl border border-slate-800 bg-[#070b14] px-3 py-2 text-sm text-slate-100 placeholder:text-slate-600 focus:border-[#f5b938] focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-slate-800 bg-[#070b14] px-3 py-2.5 text-base text-slate-100 placeholder:text-slate-600 focus:border-[#f5b938] focus:outline-none md:py-2 md:text-sm"
                 />
               </label>
               <label className="block text-xs text-slate-400">
@@ -1023,7 +1031,7 @@ export const BookingPanel: React.FC<BookingPanelProps> = (props) => {
                   value={phoneNumber}
                   onChange={(e) => onPhoneChange(e.target.value)}
                   placeholder="078 000 0000"
-                  className="mt-1 w-full rounded-xl border border-slate-800 bg-[#070b14] px-3 py-2 text-sm font-mono-num text-slate-100 placeholder:text-slate-600 focus:border-[#f5b938] focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-slate-800 bg-[#070b14] px-3 py-2.5 text-base font-mono-num text-slate-100 placeholder:text-slate-600 focus:border-[#f5b938] focus:outline-none md:py-2 md:text-sm"
                 />
               </label>
             </div>
