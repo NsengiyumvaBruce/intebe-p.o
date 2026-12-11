@@ -1,0 +1,8 @@
+{
+  "name": "Bee Arena — 3D Seat View & Tickets",
+  "description": "Interactive 3D ticket booking and real seat-view explorer built on the Bee Arena architectural blueprint.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
