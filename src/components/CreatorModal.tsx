@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { Briefcase, Check, Copy, ExternalLink, Mail, X } from 'lucide-react';
 
-export const CREATOR_LOGO_URL =
-  '/assets/aistudio/Gemini_Generated_Image_45p1fm45p1fm45p1_0c4eeca9.jpeg';
+export const CREATOR_LOGO_URL = `${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Image_45p1fm45p1fm45p1_0c4eeca9.jpeg`;
 export const CREATOR_NAME = 'NSENGIYUMVA BRUCE';
 export const CREATOR_BRAND = 'Bruce Digital 360 · Creative Studio';
 export const CREATOR_EMAIL = 'brucericch91@gmail.com';

@@ -1,6 +1,10 @@
 import React, { useState } from 'react';
 import { Compass, Eye, MapPin, X } from 'lucide-react';
 import { RealViewPreset } from '../arena/arenaScene';
+import exteriorImg from '../assets/images/bk_arena_exterior_kigali_1796986529794.jpg';
+import basketballImg from '../assets/images/bk_arena_basketball_bowl_1796986532729.jpg';
+import vipImg from '../assets/images/bk_arena_vip_suite_view_1796986531640.jpg';
+import concertImg from '../assets/images/bk_arena_concert_stage_1796986532059.jpg';
 
 interface RealViewsModalProps {
   open: boolean;
@@ -24,7 +28,7 @@ const REAL_VIEWS: RealViewCard[] = [
     location: 'Remera, Kigali · KG 17 Ave',
     description:
       'Designed by Yazgan Design Architecture, Intebe P.O pairs an inner warm-lit concourse glass curtain wall with outer perforated Imigongo geometric aluminum panels.',
-    imageUrl: '/src/assets/images/bk_arena_exterior_kigali_1796986529794.jpg',
+    imageUrl: exteriorImg,
     buttonLabel: 'Fly to Exterior 3D View',
   },
   {
@@ -33,7 +37,7 @@ const REAL_VIEWS: RealViewCard[] = [
     location: 'Lower Bowl · Section 104 · Row 7',
     description:
       'Authentic royal blue and charcoal tiered seating surrounding the regulation FIBA/BAL maple court, beneath the four-sided center-hung LED cube and steel roof truss.',
-    imageUrl: '/src/assets/images/bk_arena_basketball_bowl_1796986532729.jpg',
+    imageUrl: basketballImg,
     buttonLabel: 'Match Sec 104 in 3D',
   },
   {
@@ -42,7 +46,7 @@ const REAL_VIEWS: RealViewCard[] = [
     location: 'Mezzanine Level · Suite V2',
     description:
       'Elevated private club level between the Lower and Upper bowls with tempered glass safety balustrades, plush armchairs, and direct sightlines to the scoreboard.',
-    imageUrl: '/src/assets/images/bk_arena_vip_suite_view_1796986531640.jpg',
+    imageUrl: vipImg,
     buttonLabel: 'Match VIP V2 in 3D',
   },
   {
@@ -51,7 +55,7 @@ const REAL_VIEWS: RealViewCard[] = [
     location: 'Lower Bowl · Section 101 · Row 5',
     description:
       'West-end stage rig with panoramic LED backdrop, side IMAG screens, line-array audio hangs, and sweeping spotlights across the Golden Circle floor.',
-    imageUrl: '/src/assets/images/bk_arena_concert_stage_1796986532059.jpg',
+    imageUrl: concertImg,
     buttonLabel: 'Match Concert in 3D',
   },
 ];
